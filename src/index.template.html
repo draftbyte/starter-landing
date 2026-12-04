@@ -6,6 +6,31 @@
   <meta name="description" content="DraftByte Starter Landing — a clean, accessible, single-file landing page template. No frameworks, no build step, no tracking.">
   <title>Starter Landing — DraftByte</title>
 
+  <!-- Brand font trio (same loading approach as draftby-website/web-dsv2).
+       Progressive enhancement: system fallbacks are declared in the
+       theme tokens, so the page renders correctly if the CDN is blocked. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+
+  <!-- Theme bootstrap: set data-theme BEFORE first paint (no FOUC).
+       Stored user override wins, otherwise prefers-color-scheme.
+       Without JS, nothing is hidden and the page renders in light mode. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
+        var guard = document.createElement("style");
+        guard.textContent = "html{visibility:hidden}html[data-theme]{visibility:visible}";
+        document.head.appendChild(guard);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
   <style>
 {{CSS}}
   </style>
@@ -30,6 +55,16 @@
 
       <div class="header-actions">
         <a class="btn btn-primary" href="#pricing">Get started</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle dark mode"
+        >
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="M16 12.4A6.5 6.5 0 0 1 7.6 4a6.5 6.5 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
         <button
           class="nav-toggle"
           type="button"
@@ -255,7 +290,7 @@
           </details>
           <details class="reveal">
             <summary>Can I change the fonts?</summary>
-            <p class="faq-answer">The page uses a system font stack for speed and consistency. Swap in any webfont by editing the --font-sans and --font-mono tokens; see THEMING.md for details.</p>
+            <p class="faq-answer">The page loads the DraftByte brand trio — Archivo Black for display, Space Grotesk for UI and body, Space Mono for labels and data — via Google Fonts, with system fallbacks baked into the tokens. Swap in any webfont by editing the --font-display, --font-sans and --font-mono tokens; see THEMING.md for details.</p>
           </details>
           <details class="reveal">
             <summary>What about accessibility?</summary>

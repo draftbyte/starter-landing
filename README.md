@@ -8,7 +8,7 @@ A landing-page template: hero, social-proof strip, feature grid, pricing tiers, 
 
 ## Why
 
-The product's selling point is **build-less for users**: the distributable is one `index.html` with all CSS and JS inlined, no frameworks, no npm, no network requests. The *repo*, however, is a serious multi-file project — source files, a build tool, tests and CI — so the template is testable and its claims are verified rather than asserted.
+The product's selling point is **build-less for users**: the distributable is one `index.html` with all CSS and JS inlined, no frameworks, no npm. The brand font trio loads from Google Fonts (the only external reference, with full system fallbacks). The *repo*, however, is a serious multi-file project — source files, a build tool, tests and CI — so the template is testable and its claims are verified rather than asserted.
 
 ## Repository structure
 
@@ -21,9 +21,9 @@ starter-landing/
 │   ├── css/main.css            # reset, layout, components (tokens via var())
 │   └── js/main.js              # mobile nav toggle + scroll reveal (progressive enhancement)
 ├── themes/
-│   ├── default.css             # base token sheet (original palette, light + dark)
-│   ├── ink-blue.css            # token-override themes
-│   └── forest.css
+│   ├── default.css             # full v2 token sheet: shared structure + violet accent (light + dark)
+│   ├── tangerine.css           # accent-remap override themes
+│   └── pink.css
 ├── tools/
 │   └── build.py                # stdlib-only inliner + validation (anchors, contrast, HTML)
 ├── tests/
@@ -38,7 +38,7 @@ Python 3 stdlib only — no npm, no third-party packages.
 
 ```bash
 python3 tools/build.py                              # default theme → dist/index.html
-python3 tools/build.py --theme themes/forest.css    # bake a theme
+python3 tools/build.py --theme themes/tangerine.css    # bake a theme
 python3 tools/build.py --out my-landing.html        # custom output path
 python3 -m unittest discover -s tests               # run the test suite
 ```
@@ -53,7 +53,7 @@ Missing theme file exits 2.
 
 ## Theming
 
-Every color, font and spacing unit is a CSS custom property. `themes/*.css` are pure token-override sheets; `--theme` bakes any theme into the single-file output. Users who skip the build can still hand-edit the token block at the top of `dist/index.html` — the UX from v0.1 is preserved. Full guide: [THEMING.md](THEMING.md).
+Every color, font and spacing unit is a CSS custom property. `themes/*.css` are pure **accent-remap sheets** over the shared Design System v2 token sheet (violet / tangerine / pink — structure is never remapped, and the test suite enforces this); `--theme` bakes any theme into the single-file output. Users who skip the build can still hand-edit the token block at the top of `dist/index.html` — the UX from v0.1 is preserved. Full guide: [THEMING.md](THEMING.md).
 
 ## Accessibility
 
@@ -76,7 +76,7 @@ Deploy: copy `index.html` to any static host (GitHub Pages, Netlify, Cloudflare 
 
 - FAQ and mobile nav are the only interactive elements; there is no carousel, no form handling, no backend.
 - Social-proof logos and pricing tiers are clearly-marked placeholders — edit them.
-- System font stack by default (webfonts are opt-in and add a network request).
+- Brand fonts (Archivo Black / Space Grotesk / Space Mono) load from Google Fonts with system fallbacks declared in the tokens — the page renders fine offline or if the CDN is blocked, just in the fallback type.
 - `build.py` is a preprocessor inliner, not a minifier — output stays readable on purpose.
 - The automated a11y checks cover contrast and structure, not the full WCAG audit.
 

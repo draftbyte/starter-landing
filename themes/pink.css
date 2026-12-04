@@ -1,0 +1,26 @@
+/* ============================================================
+   THEME OVERRIDE: pink
+   Accent-remap ONLY over themes/default.css (v2 sheet): same
+   paper/ink/type/spacing/shadows — only the accent tokens change,
+   in both light and dark mode.
+
+   Contrast (WCAG 2.1, computed by tools/build.py check_contrast):
+   - pink text-grade #b01e56 on paper        = 6.15:1 (AA)
+   - ink #191713 on pink fill #ff6b9a        = 6.67:1 (AA)
+   - pink dark #ff8fb0 on dark bg            = 8.68:1 (AA)
+   ============================================================ */
+:root {
+  --color-accent: #b01e56;
+  --color-accent-strong: #a3175a;
+  --color-accent-fill: #ff6b9a;
+  --color-accent-fill-strong: #f25486;
+  --color-accent-text: #191713;   /* ink label on light accent fill */
+}
+
+[data-theme="dark"] {
+  --color-accent: #ff8fb0;
+  --color-accent-strong: #ffa3bd;
+  --color-accent-fill: #ff8fb0;
+  --color-accent-fill-strong: #ffa3bd;
+  --color-accent-text: #141310;   /* dark label on light accent fill */
+}

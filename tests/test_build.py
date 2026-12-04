@@ -5,6 +5,7 @@ Run with:  python3 -m unittest discover -s tests -v
 
 from __future__ import annotations
 
+import re
 import sys
 import tempfile
 import unittest
@@ -40,11 +41,29 @@ class BuildOutputTest(unittest.TestCase):
         self.assertNotIn(build_mod.PLACEHOLDER_JS, self.html)
 
     def test_no_external_urls(self):
-        # The single-file promise: no external stylesheets, scripts or images.
+        # The single-file promise: no external scripts or images. The only
+        # permitted external resources are the Google Fonts stylesheet links
+        # (same loading approach as draftby-website), which degrade to the
+        # system fallback stack in the tokens when the CDN is unavailable.
         src = self.out.read_text(encoding="utf-8")
-        self.assertNotRegex(src, r'<link[^>]+href="https?://')
+        for link in re.findall(r'<link[^>]+href="(https?://[^"]+)"', src):
+            self.assertRegex(link, r"^https://fonts\.(googleapis|gstatic)\.com(/|$)")
         self.assertNotRegex(src, r'<script[^>]+src="https?://')
         self.assertNotRegex(src, r'<img[^>]+src="https?://')
+
+    def test_brand_font_tokens_present(self):
+        text = self.out.read_text(encoding="utf-8")
+        self.assertIn("--font-display:", text)
+        self.assertIn("Archivo Black", text)
+        self.assertIn("Space Grotesk", text)
+        self.assertIn("Space Mono", text)
+
+    def test_fluid_type_scale_uses_clamp(self):
+        # DS v2: font sizes are clamp() tokens honoring user zoom.
+        text = self.out.read_text(encoding="utf-8")
+        for token in ("--text-xs", "--text-sm", "--text-base", "--text-lg",
+                      "--text-xl", "--text-hero"):
+            self.assertRegex(text, re.escape(token) + r":\s*clamp\(")
 
     def test_all_template_content_preserved(self):
         # Every section and key content element from the source template
@@ -86,14 +105,14 @@ class ThemeSelectionTest(unittest.TestCase):
 
     def test_theme_overrides_are_applied_last(self):
         html = build_mod.build(
-            theme_path=REPO / "themes" / "forest.css",
+            theme_path=REPO / "themes" / "tangerine.css",
             out_path=Path(tempfile.mkdtemp(prefix="t-")) / "index.html",
         )
-        self.assertIn("--color-accent: #15803d;", html)
+        self.assertIn("--color-accent: #a84e00;", html)
 
     def test_default_theme_tokens_present(self):
         html = build_mod.build(out_path=Path(tempfile.mkdtemp(prefix="t-")) / "index.html")
-        self.assertIn("--color-accent: #7c3aed;", html)
+        self.assertIn("--color-accent: #5a3de0;", html)
 
     def test_every_theme_builds_with_checks(self):
         # All shipped themes must pass anchor + contrast + HTML checks.
@@ -107,6 +126,62 @@ class ThemeSelectionTest(unittest.TestCase):
         with self.assertRaises(SystemExit) as cm:
             build_mod.build(theme_path=Path("/nonexistent/theme.css"))
         self.assertEqual(cm.exception.code, 2)
+
+
+class ThemeComboTest(unittest.TestCase):
+    """DS v2: themes remap the accent only; all 6 combos pass contrast."""
+
+    THEMES = ("default.css", "tangerine.css", "pink.css")
+    # Structure tokens shared by every theme (accent remap must not touch these).
+    STRUCTURE_TOKENS = (
+        "--color-bg", "--color-surface", "--color-surface-2",
+        "--color-text", "--color-text-muted", "--color-border",
+        "--font-display", "--font-sans", "--font-mono",
+        "--space-1", "--space-9", "--radius", "--shadow-card",
+    )
+
+    def test_all_theme_mode_combos_pass_contrast(self):
+        # 3 accents x 2 modes = 6 valid combinations, all WCAG AA.
+        # The checker runs on the assembled sheet (default + override),
+        # exactly as tools/build.py does during a themed build.
+        combos = 0
+        for name in self.THEMES:
+            css = (REPO / "themes" / "default.css").read_text(encoding="utf-8")
+            if name != "default.css":
+                css += "\n" + (REPO / "themes" / name).read_text(encoding="utf-8")
+            failures = build_mod.check_contrast(css)
+            self.assertEqual(failures, [], f"{name}: {failures}")
+            combos += 1
+        self.assertEqual(combos, 3)  # 3 themes x light+dark evaluated per file
+
+    def test_themes_remap_accent_only(self):
+        # Every theme file must keep structure tokens identical to default.
+        for name in self.THEMES[1:]:
+            css = (REPO / "themes" / name).read_text(encoding="utf-8")
+            for token in self.STRUCTURE_TOKENS:
+                tvals = re.findall(re.escape(token) + r":\s*([^;]+);", css)
+                if tvals:  # override sheets should never redefine structure
+                    self.fail(f"{name} redefines structure token {token}")
+
+    def test_six_combos_differ_only_in_accent_tokens(self):
+        # Union of every token that differs between themes must be accent-scoped.
+        allowed = re.compile(r"--color-accent(-[\w-]+)?$")
+        default_tokens = build_mod.parse_tokens(
+            (REPO / "themes" / "default.css").read_text(encoding="utf-8"))
+        for name in self.THEMES[1:]:
+            tokens = build_mod.parse_tokens(
+                (REPO / "themes" / name).read_text(encoding="utf-8"))
+            for key, value in tokens.items():
+                if default_tokens.get(key) != value:
+                    self.assertRegex(key, allowed,
+                                     f"{name} overrides non-accent token {key}")
+
+    def test_theme_toggle_and_no_fouc_bootstrap_shipped(self):
+        text = build_mod.build(out_path=Path(tempfile.mkdtemp(prefix="t-")) / "i.html")
+        self.assertIn('data-theme', text)
+        self.assertIn("localStorage.getItem(\"theme\")", text)
+        self.assertIn("prefers-color-scheme: dark", text)
+        self.assertIn("theme-toggle", text)
 
 
 class TemplateSubstitutionTest(unittest.TestCase):

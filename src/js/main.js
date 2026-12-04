@@ -32,6 +32,24 @@
     });
   }
 
+  // --- Theme toggle (light/dark) ------------------------------
+  var themeToggle = document.querySelector(".theme-toggle");
+  if (themeToggle) {
+    var syncPressed = function () {
+      themeToggle.setAttribute(
+        "aria-pressed",
+        String(document.documentElement.getAttribute("data-theme") === "dark")
+      );
+    };
+    syncPressed();
+    themeToggle.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
+      syncPressed();
+    });
+  }
+
   // --- Scroll reveal ------------------------------------------
   if (reduceMotion || !("IntersectionObserver" in window)) {
     document.querySelectorAll(".reveal").forEach(function (el) {

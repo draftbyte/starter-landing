@@ -131,6 +131,9 @@ def check_contrast(css_text: str) -> list:
         ("text/bg", "--color-text", "--color-bg"),
         ("muted/bg", "--color-text-muted", "--color-bg"),
         ("accent/bg", "--color-accent", "--color-bg"),
+        ("accent/surface", "--color-accent", "--color-surface"),
+        ("text/surface", "--color-text", "--color-surface"),
+        ("accent-text/accent-fill", "--color-accent-text", "--color-accent-fill"),
         ("accent-text/accent", "--color-accent-text", "--color-accent"),
     ]
     for mode, tokens in (("light", base), ("dark", final)):

@@ -1,0 +1,26 @@
+/* ============================================================
+   THEME OVERRIDE: tangerine
+   Accent-remap ONLY over themes/default.css (v2 sheet): same
+   paper/ink/type/spacing/shadows — only the accent tokens change,
+   in both light and dark mode.
+
+   Contrast (WCAG 2.1, computed by tools/build.py check_contrast):
+   - tangerine text-grade #a84e00 on paper   = 5.19:1 (AA)
+   - ink #191713 on tangerine fill #ff8a3d   = 7.63:1 (AA)
+   - tangerine dark #ff9d5c on dark bg       = 9.05:1 (AA)
+   ============================================================ */
+:root {
+  --color-accent: #a84e00;
+  --color-accent-strong: #9a4500;
+  --color-accent-fill: #ff8a3d;
+  --color-accent-fill-strong: #f27a2b;
+  --color-accent-text: #191713;   /* ink label on light accent fill */
+}
+
+[data-theme="dark"] {
+  --color-accent: #ff9d5c;
+  --color-accent-strong: #ffb078;
+  --color-accent-fill: #ff9d5c;
+  --color-accent-fill-strong: #ffb078;
+  --color-accent-text: #141310;   /* dark label on light accent fill */
+}

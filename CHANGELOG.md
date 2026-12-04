@@ -10,6 +10,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Single-file landing page template: semantic HTML, dark mode, design tokens
   at the top of the file, no build step, no framework.
+- DraftByte Design System v2 re-theme ("Refined Brutalism"): brand font trio
+  (Archivo Black / Space Grotesk / Space Mono) loaded via Google Fonts with
+  system fallbacks, fluid Major-Third clamp() type scale, polish layer
+  (`::selection`, 3px `:focus-visible` ring, styled scrollbars,
+  tabular-nums on prices), hard offset shadows and square structural radii.
+- Header light/dark toggle with `localStorage` persistence; `data-theme` is
+  set by an inline bootstrap script before first paint (no FOUC).
+- Theme-combo test suite: all 3 accents × 2 modes = 6 valid combinations
+  must pass the WCAG AA contrast checker, and override sheets may only
+  remap accent tokens (structure tokens are locked to the default sheet).
+
+### Changed
+
+- Re-themed to Design System v2 ("Refined Brutalism"): paper `#faf6ed` /
+  ink `#191713` palette, ink borders, hard 4px-offset shadows, square
+  structural radii, fluid clamp() type scale.
+- Themes are accent-remap sheets only: `default` (violet), `tangerine`,
+  `pink` — replacing `forest` and `ink-blue`. All 6 combos AA-verified at
+  build time (extended pairs incl. label-on-accent-fill and accent/surface).
+- `tools/build.py` contrast checker now covers 7 required pairs (light +
+  dark), including `accent-text/accent-fill`.
+- Fonts: system-ui stack replaced by the DraftByte trio (Archivo Black /
+  Space Grotesk / Space Mono); caps labels use positive tracking; prices
+  use Space Mono with tabular-nums.
+
 - THEMING.md: guide to restyling via CSS custom properties.
 - README with usage instructions and MIT license.
 

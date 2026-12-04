@@ -1,38 +1,58 @@
 /* ============================================================
-   THEME: default — warm paper / violet accent.
-   This is the original starter-landing palette.
+   THEME: default (violet) — DraftByte Design System v2 sheet.
+   Shared structure (paper/ink/type/spacing) + violet signature.
 
-   A theme file is a pure token-override sheet: it defines ONLY
-   CSS custom properties in :root, plus the same tokens re-declared
-   inside @media (prefers-color-scheme: dark). No selectors, no
-   layout rules. tools/build.py injects this file above
-   src/css/main.css when assembling the single-file output.
+   A theme file is a pure token sheet: it defines ONLY CSS custom
+   properties. Light values live in :root; dark values in
+   [data-theme="dark"] (the inline head script sets data-theme
+   before first paint from prefers-color-scheme + localStorage).
+   tools/build.py injects this file above src/css/main.css.
+
+   Contrast (WCAG 2.1, computed by tools/build.py check_contrast):
+   - ink #191713 on paper #faf6ed            = 16.59:1 (AAA)
+   - muted #5c564b on paper                  = 6.74:1  (AA)
+   - ink #efe9dd on dark surface #1d1b16     = 14.23:1 (AAA)
+   - muted #b3ac9e on dark bg #141310        = 8.24:1  (AA)
+   - violet text #5a3de0 on paper            = 6.13:1  (AA)
+   - white on violet fill #6c4df6            = 5.21:1  (AA)
+   - violet dark #a08bff on dark bg          = 6.75:1  (AA)
    ============================================================ */
 :root {
-  /* Colors */
-  --color-bg: #fdfcfa;            /* page background (warm paper) */
+  /* --- Structure: paper / ink (shared across all themes) --- */
+  --color-bg: #faf6ed;            /* paper canvas */
   --color-surface: #ffffff;       /* cards, raised surfaces */
-  --color-text: #1c1917;          /* primary text */
-  --color-text-muted: #57534e;    /* secondary text */
-  --color-accent: #7c3aed;        /* links, primary buttons, focus */
-  --color-accent-strong: #6d28d9; /* hover state for accent */
-  --color-accent-text: #ffffff;   /* text on accent backgrounds */
-  --color-border: #e7e5e4;        /* hairlines, card borders */
+  --color-surface-2: #f1ebdd;     /* alt rows, code blocks */
+  --color-text: #191713;          /* ink: text, borders */
+  --color-text-muted: #5c564b;    /* secondary text */
+  --color-border: #191713;        /* borders are ink (brutalist structure) */
+  --color-border-soft: #3a362c;   /* hairlines */
 
-  /* Typography */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
-  --text-hero: clamp(2.25rem, 1.6rem + 3.5vw, 3.5rem);
-  --leading-tight: 1.2;
+  /* --- Signature accent: violet (remapped by alt themes) --- */
+  --color-accent: #5a3de0;        /* text-grade: links, focus, borders */
+  --color-accent-strong: #4c31c4; /* text-grade hover */
+  --color-accent-fill: #6c4df6;   /* fill: primary CTA, icons */
+  --color-accent-fill-strong: #5a3de0;
+  --color-accent-text: #ffffff;   /* label on accent fill */
+  --color-shadow: #191713;        /* hard offset shadow color */
+
+  /* --- Typography: DraftByte brand trio --- */
+  --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* Fluid type scale — Major Third (1.25), clamp(), 360→1200px */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.14rem + 0.55vw, 1.5rem);
+  --text-xl: clamp(1.563rem, 1.36rem + 1.01vw, 2rem);
+  --text-2xl: clamp(1.953rem, 1.6rem + 1.76vw, 2.75rem);
+  --text-display: clamp(2.44rem, 1.75rem + 3.45vw, 4.5rem);
+  --text-hero: clamp(2.93rem, 1.6rem + 6.64vw, 6.75rem);
+  --leading-tight: 1.1;
   --leading-body: 1.6;
 
-  /* Spacing (4px scale) */
+  /* Spacing (4px base, 8px rhythm) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -44,24 +64,28 @@
   --space-9: 96px;
 
   /* Layout & misc */
-  --max-width: 1080px;
-  --radius: 8px;
-  --radius-sm: 4px;
+  --max-width: 1200px;
+  --radius: 0px;        /* structural boxes are square (brutalist) */
+  --radius-sm: 6px;     /* inputs / icon buttons only */
   --header-height: 64px;
-  --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.08), 0 4px 12px rgba(28, 25, 23, 0.05);
+  --shadow-card: 4px 4px 0 var(--color-shadow); /* hard, offset, no blur */
 }
 
-/* Dark mode: override tokens only; layout is untouched. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #171412;
-    --color-surface: #201d1a;
-    --color-text: #f5f4f2;
-    --color-text-muted: #a8a29e;
-    --color-accent: #a78bfa;
-    --color-accent-strong: #c4b5fd;
-    --color-accent-text: #1c1917;
-    --color-border: #35302b;
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
+/* Dark mode: "Ink Night" — designed palette, not an inversion.
+   The inline head script sets [data-theme] before paint. */
+[data-theme="dark"] {
+  --color-bg: #141310;            /* warm near-black, never #000 */
+  --color-surface: #1d1b16;       /* surfaces lighten as they rise */
+  --color-surface-2: #26231d;
+  --color-text: #efe9dd;          /* off-white ink, never pure white */
+  --color-text-muted: #b3ac9e;
+  --color-border: #3a362c;
+  --color-border-soft: #3a362c;
+
+  --color-accent: #a08bff;        /* lightened violet as text on dark */
+  --color-accent-strong: #b7a3ff;
+  --color-accent-fill: #a08bff;
+  --color-accent-fill-strong: #b7a3ff;
+  --color-accent-text: #141310;   /* dark label on light accent fill */
+  --color-shadow: rgba(0, 0, 0, 0.6);
 }
