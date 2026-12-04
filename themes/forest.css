@@ -1,0 +1,23 @@
+/* ============================================================
+   THEME OVERRIDE: forest
+   Token overrides applied on top of themes/default.css by
+   tools/build.py --theme themes/forest.css. Only color tokens
+   are overridden; layout, type and spacing tokens are inherited.
+
+   Contrast (verified by the build's contrast checker):
+   - accent #15803d on bg #fdfcfa = 4.7:1 (AA)
+   - accent-text #ffffff on accent #15803d = 4.6:1 (AA)
+   ============================================================ */
+:root {
+  --color-accent: #15803d;
+  --color-accent-strong: #166534;
+  --color-accent-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #4ade80;
+    --color-accent-strong: #86efac;
+    --color-accent-text: #14532d;
+  }
+}

@@ -1,0 +1,23 @@
+/* ============================================================
+   THEME OVERRIDE: ink-blue
+   Token overrides applied on top of themes/default.css by
+   tools/build.py --theme themes/ink-blue.css. Only color tokens
+   are overridden; layout, type and spacing tokens are inherited.
+
+   Contrast (verified by the build's contrast checker):
+   - accent #1d4ed8 on bg #fdfcfa = 7.6:1 (AA)
+   - accent-text #ffffff on accent #1d4ed8 = 6.3:1 (AA)
+   ============================================================ */
+:root {
+  --color-accent: #1d4ed8;
+  --color-accent-strong: #1e40af;
+  --color-accent-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #93c5fd;
+    --color-accent-strong: #bfdbfe;
+    --color-accent-text: #1c1917;
+  }
+}

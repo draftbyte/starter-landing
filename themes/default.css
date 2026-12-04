@@ -1,0 +1,67 @@
+/* ============================================================
+   THEME: default — warm paper / violet accent.
+   This is the original starter-landing palette.
+
+   A theme file is a pure token-override sheet: it defines ONLY
+   CSS custom properties in :root, plus the same tokens re-declared
+   inside @media (prefers-color-scheme: dark). No selectors, no
+   layout rules. tools/build.py injects this file above
+   src/css/main.css when assembling the single-file output.
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-bg: #fdfcfa;            /* page background (warm paper) */
+  --color-surface: #ffffff;       /* cards, raised surfaces */
+  --color-text: #1c1917;          /* primary text */
+  --color-text-muted: #57534e;    /* secondary text */
+  --color-accent: #7c3aed;        /* links, primary buttons, focus */
+  --color-accent-strong: #6d28d9; /* hover state for accent */
+  --color-accent-text: #ffffff;   /* text on accent backgrounds */
+  --color-border: #e7e5e4;        /* hairlines, card borders */
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
+  --text-hero: clamp(2.25rem, 1.6rem + 3.5vw, 3.5rem);
+  --leading-tight: 1.2;
+  --leading-body: 1.6;
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Layout & misc */
+  --max-width: 1080px;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --header-height: 64px;
+  --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.08), 0 4px 12px rgba(28, 25, 23, 0.05);
+}
+
+/* Dark mode: override tokens only; layout is untouched. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #171412;
+    --color-surface: #201d1a;
+    --color-text: #f5f4f2;
+    --color-text-muted: #a8a29e;
+    --color-accent: #a78bfa;
+    --color-accent-strong: #c4b5fd;
+    --color-accent-text: #1c1917;
+    --color-border: #35302b;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}

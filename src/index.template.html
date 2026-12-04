@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DraftByte Starter Landing — a clean, accessible, single-file landing page template. No frameworks, no build step, no tracking.">
+  <title>Starter Landing — DraftByte</title>
+
+  <style>
+{{CSS}}
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky header with anchor navigation -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#top">DraftByte</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary" href="#pricing">Get started</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 id="hero-heading">Write more. Ship faster.</h1>
+        <p class="lede">DraftByte is a focused writing workshop for people who publish: draft, refine, and ship your next piece without the tooling getting in the way.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#pricing">Start writing</a>
+          <a class="btn btn-secondary" href="#features">See features</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF STRIP — PLACEHOLDER.
+         Replace the .logo-placeholder spans below with real customer
+         logos (inline SVG or <img> with alt=""). Keep the <p> label for
+         context, or remove it once real logos are in. -->
+    <section class="social-proof" aria-label="Trusted by">
+      <div class="container">
+        <div class="social-proof-inner">
+          <p class="social-proof-label">Trusted by teams at</p>
+          <!-- PLACEHOLDER LOGOS: swap these spans for real logo markup -->
+          <span class="logo-placeholder">Acme&nbsp;Co</span>
+          <span class="logo-placeholder">Northwind</span>
+          <span class="logo-placeholder">PaperTrail</span>
+          <span class="logo-placeholder">Inkwell</span>
+          <span class="logo-placeholder">Folio&nbsp;Labs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="features-heading">Everything you need, nothing you don&rsquo;t</h2>
+          <p>A tight set of features designed around the writing loop &mdash; draft, review, publish.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Frictionless drafting</h3>
+            <p>A clean editor that stays out of the way. Start writing in one click and keep your momentum.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 3 2 8l10 5 10-5ZM2 8v6M6 10.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Structured reviews</h3>
+            <p>Collect feedback inline, resolve comments, and keep every revision traceable.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>One-click publishing</h3>
+            <p>Publish to the web, export to Markdown, or push straight to your site.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Version history</h3>
+            <p>Every change is saved automatically. Compare drafts and restore any earlier version.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 21s-7.5-4.6-9.5-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.5 12c-2 4.4-9.5 9-9.5 9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Built for focus</h3>
+            <p>No feeds, no badges, no noise. Just the page, the words, and your readers.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 3 3 7v5c0 5 3.8 8.3 9 9.5 5.2-1.2 9-4.5 9-9.5V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Private by default</h3>
+            <p>Your drafts stay yours. No tracking, no ads, no third-party scripts &mdash; ever.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING — PLACEHOLDER TIERS.
+         All names, prices and features are illustrative. Edit the
+         .price-card blocks below; duplicate or delete cards as needed.
+         The grid supports any number of tiers (keep 2–4 for balance).
+         Add the .featured class to highlight one card. -->
+    <section id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="pricing-heading">Simple, honest pricing</h2>
+          <p>Start free. Upgrade when your writing outgrows the notebook.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <h3 class="tier">Notebook</h3>
+            <p class="price">$0 <small>/ month</small></p>
+            <p class="price-note">For personal projects and first drafts.</p>
+            <ul>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>3 active drafts</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Markdown export</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Community support</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact">Start free</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <h3 class="tier">Workshop</h3>
+            <p class="price">$12 <small>/ month</small></p>
+            <p class="price-note">For writers who publish regularly.</p>
+            <ul>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Unlimited drafts</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Inline reviews &amp; comments</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Custom domain publishing</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Email support</span>
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Choose Workshop</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3 class="tier">Studio</h3>
+            <p class="price">$29 <small>/ month</small></p>
+            <p class="price-note">For teams and editorial workflows.</p>
+            <ul>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Everything in Workshop</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Up to 10 seats</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Shared style guides</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Priority support</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact">Choose Studio</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>Is this template really a single file?</summary>
+            <p class="faq-answer">Yes. The distributable is a single index.html with all CSS and JavaScript inlined by the build tool. Copy the file to any static host and it works — no build step, no dependencies for your users.</p>
+          </details>
+          <details class="reveal">
+            <summary>Does it support dark mode?</summary>
+            <p class="faq-answer">Dark mode follows your operating system setting automatically via prefers-color-scheme. All colors are defined as CSS custom properties, so you can adjust both palettes in one place.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can I change the fonts?</summary>
+            <p class="faq-answer">The page uses a system font stack for speed and consistency. Swap in any webfont by editing the --font-sans and --font-mono tokens; see THEMING.md for details.</p>
+          </details>
+          <details class="reveal">
+            <summary>What about accessibility?</summary>
+            <p class="faq-answer">The template targets WCAG 2.1 AA: semantic landmarks, a skip link, visible focus states, labeled navigation, and support for reduced-motion preferences. Contrast of every color pair in each shipped theme is verified automatically by the build's contrast checker, and semantic HTML rules (balanced tags, a single h1, alt text on images) are enforced in CI.</p>
+          </details>
+          <details class="reveal">
+            <summary>Is it free to use?</summary>
+            <p class="faq-answer">Yes. The template is released under the MIT license &mdash; use it for personal or commercial projects, no attribution required.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FINAL CTA -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head reveal" style="max-width: 640px;">
+          <h2 id="contact-heading">Ready to start writing?</h2>
+          <p>Pick a plan above, or drop us a line and we&rsquo;ll help you choose.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@draftbyte.example">hello@draftbyte.example</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 DraftByte. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+{{JS}}
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build (default theme)
+        run: python tools/build.py
+
+      - name: Build every shipped theme (includes contrast + HTML checks)
+        run: |
+          for theme in themes/*.css; do
+            python tools/build.py --theme "$theme" --out "dist/$(basename "$theme" .css).html"
+          done
+
+      - name: HTML structure validation (stdlib html.parser)
+        run: |
+          python3 - <<'PY'
+          import sys, glob
+          sys.path.insert(0, "tools")
+          from build import validate_html, collect_anchors
+
+          failed = False
+          for path in sorted(glob.glob("dist/*.html")):
+              html = open(path, encoding="utf-8").read()
+              errors = validate_html(html)
+              ids, hrefs = collect_anchors(html)
+              broken = sorted({h for h in hrefs if h not in ids})
+              if broken:
+                  errors.append(f"broken internal anchors: {broken}")
+              if errors:
+                  failed = True
+                  print(f"FAIL {path}:")
+                  for e in errors:
+                      print(f"  - {e}")
+              else:
+                  print(f"OK   {path}")
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
